@@ -1,3 +1,5 @@
+import bashFlyer from './assets/band-holic-bash.webp'
+import findFlyer from './assets/find-out.webp'
 import logo from './assets/logo.png'
 
 export default function AsakiyumemishiQrLandingPage() {
@@ -15,7 +17,7 @@ export default function AsakiyumemishiQrLandingPage() {
     youtube: 'https://www.youtube.com/@AYM0716BAND',
     tiktok: 'https://www.tiktok.com/@aym0716band',
     official: 'https://asakiyumemishi.ryzm.jp/',
-    live: 'https://asakiyumemishi.ryzm.jp/live/c04eeb35-895f-4c55-b777-d77d36ea22ed',
+    live: 'https://asakiyumemishi.ryzm.jp/live',
     sonar: 'https://mudia.tv/event/4041',
     suito: 'https://asakiyumemishi.ryzm.jp/news',
     playlistNews: 'https://asakiyumemishi.ryzm.jp/news/eb563477-3106-424f-9c02-cf21c81cfee4',
@@ -254,23 +256,24 @@ export default function AsakiyumemishiQrLandingPage() {
           </section>
 
           <section id="next-live" className="surface section">
-            <div className="kicker">Next Recommended Live</div>
-            <h2 className="h2">次に観るなら、12/6の豊田！</h2>
-            <div className="live">
-              <span className="live-badge">BAND SET / RECOMMENDED LIVE</span>
-              <div className="live-date">2026.12.06 SUN</div>
-              <h3 className="live-title">豊田 LIVEHOUSE umi7</h3>
-              <p className="live-tour">LIVEHOUSE umi7 × 鈴鹿ANSWER 交換企画<br />-DREAMS INTO REALITY-</p>
-              <p className="text">豊田のumi7にバンドセットで出演！いつもお世話になっている三重・鈴鹿ANSWERとの交歓企画です。東海の皆さん、楽しみましょう！</p>
-              <div className="live-meta">
-                <strong>OPEN 16:30 / START 17:00</strong><br />
-                前売 ¥2,400 / 当日 ¥2,900<br />
-                <span className="live-acts">出演：ASAKIYUMEMISHI / Hello Crowd / nova / ROUND STORE / Tear rain / 音 / ミカタ</span>
+            <div className="kicker">Next Recommended Lives</div>
+            <h2 className="h2">2027年1月、鈴鹿で会いましょう！</h2>
+            <p className="text">おすすめの鈴鹿ANSWER 2公演！</p>
+            {[
+              {date:'2027-01-10', display:'2027.01.10 SUN', title:'Band Holic Bash 2027', venue:'鈴鹿ANSWER 2F＆3F', flyer:bashFlyer, note:'2フロアサーキット！', time:'OPEN 13:00 / START 13:30', price:'前売 ¥3,900 / 当日 ¥4,400', acts:'MACVES / Relents / ROCK STOCK MAGAZINE / vagarious vagabondage / WTSKZ / TOYSNAIL / OWEAK / FUNNY AGE / pug / THRASHOUT / Lightsout / RIDDLE / MORGIC / SUN TAiL / ASAKIYUMEMISHI / Hugre', reserve:'ANSWER・各バンドのメール予約のみ'},
+              {date:'2027-01-30', display:'2027.01.30 SAT', title:'FIND OUT vol.5', venue:'鈴鹿ANSWER', flyer:findFlyer, note:'YOCHI presents.', time:'OPEN 16:00 / START 16:30', price:'前売 ¥2,500 / 当日 ¥3,000（各＋1ドリンク）', acts:'HELIX / NIMROD / HUGRE / TEXAS HIT / JUST SO SLIGHTLY / ASAKIYUMEMISHI', reserve:'DJ：BOOKMARK / NOBIEMON / YU-RI'}
+            ].map(show => (
+              <div className="live" key={show.date}>
+                <span className="live-badge">RECOMMENDED LIVE</span>
+                <div className="live-date">{show.display}</div>
+                <h3 className="live-title">{show.title}</h3>
+                <p className="live-tour">{show.venue}</p>
+                <img src={show.flyer} alt={`${show.title} 公演フライヤー`} loading="lazy" style={{width:'100%',height:'auto',display:'block',borderRadius:12,marginTop:14}} />
+                <p className="text">{show.note}</p>
+                <div className="live-meta"><strong>{show.time}</strong><br />{show.price}<br />出演：{show.acts}<br />{show.reserve}</div>
+                <div className="cta-stack"><a className="btn btn-main" {...trackedHref('click_live', links.live, {live_date:show.date, venue:show.venue, event_name:show.title, link_type:'official_live_list'})}>公式ライブ情報を見る</a></div>
               </div>
-              <div className="cta-stack">
-                <a className="btn btn-main" {...trackedHref('click_live', links.live, { live_date: '2026-12-06', venue: '豊田 LIVEHOUSE umi7', event_name: 'DREAMS INTO REALITY', link_type: 'official_live_detail' })}>🎸 12/6公演の詳細・予約はこちら</a>
-              </div>
-            </div>
+            ))}
           </section>
 
           <section id="follow" className="surface section">
